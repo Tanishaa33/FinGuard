@@ -5,9 +5,7 @@ import streamlit as st
 import pandas as pd
 
 
-# ============================================================
 # 1. PROJECT PATHS AND IMPORTS
-# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 SRC_DIR = BASE_DIR / "src"
@@ -18,10 +16,7 @@ if str(SRC_DIR) not in sys.path:
 from prediction import predict_fraud
 from preprocessing import model_config
 
-
-# ============================================================
 # 2. PAGE CONFIGURATION
-# ============================================================
 
 st.set_page_config(
     page_title="FinGuard | Fraud Detection",
@@ -31,9 +26,7 @@ st.set_page_config(
 )
 
 
-# ============================================================
 # 3. MODERN OBSIDIAN DARK THEME CSS
-# ============================================================
 
 BG = "#090D16"
 SIDEBAR = "#0D1322"
@@ -195,9 +188,7 @@ st.markdown(
 )
 
 
-# ============================================================
 # 4. CONFIGURATION & UI HELPERS
-# ============================================================
 
 THRESHOLD = float(model_config["threshold"])
 
@@ -236,9 +227,7 @@ def show_prediction_result(probability, prediction):
         st.success("✅ Transaction Appears Legitimate.")
 
 
-# ============================================================
 # 5. SIDEBAR NAVIGATION
-# ============================================================
 
 st.sidebar.markdown("## 🛡️ FinGuard")
 st.sidebar.caption("Real-Time Fraud Detection")
@@ -254,9 +243,7 @@ st.sidebar.divider()
 st.sidebar.caption(f"Model: Logistic Regression\n\nThreshold: {THRESHOLD:.2f}")
 
 
-# ============================================================
 # 6. OVERVIEW PAGE
-# ============================================================
 
 if page == "Overview":
 
@@ -301,9 +288,7 @@ if page == "Overview":
         metric_card("Fraudulent", "215")
 
 
-# ============================================================
 # 7. SINGLE TRANSACTION CHECK
-# ============================================================
 
 elif page == "Single Check":
 
@@ -385,9 +370,8 @@ elif page == "Single Check":
             st.error(f"Prediction error: {error}")
 
 
-# ============================================================
 # 8. BATCH UPLOAD
-# ============================================================
+
 
 elif page == "Batch Upload":
 
